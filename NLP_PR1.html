@@ -7829,6 +7829,7 @@ a.anchor-link {
 <span class="kn">import</span><span class="w"> </span><span class="nn">nltk</span>
 
 <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">seed</span><span class="p">(</span><span class="mi">42</span><span class="p">)</span>
+<span class="n">os</span><span class="o">.</span><span class="n">makedirs</span><span class="p">(</span><span class="s1">'screenshots'</span><span class="p">,</span> <span class="n">exist_ok</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 
 <span class="c1"># NLTK downloads</span>
 <span class="k">for</span> <span class="n">res</span> <span class="ow">in</span> <span class="p">[</span><span class="s1">'stopwords'</span><span class="p">,</span><span class="s1">'punkt'</span><span class="p">,</span><span class="s1">'punkt_tab'</span><span class="p">,</span><span class="s1">'vader_lexicon'</span><span class="p">,</span>
@@ -8748,7 +8749,13 @@ Vocabulary AFTER  cleaning: 12,412
 Words appearing only once : 6,870
 
 Top 20 — NEGATIVE: ['flight', 'not', 'no', 'get', 'cancelled', 'service', 'hours', 'help', 'hold', 'customer', 'time', 'im', 'plane', 'us', 'delayed', 'cant', 'still', 'amp', 'call', 'hour']
-
+</pre>
+</div>
+</div>
+<div class="jp-OutputArea-child">
+<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
+<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
+<pre>
 Top 20 — POSITIVE: ['thanks', 'thank', 'flight', 'great', 'service', 'love', 'get', 'customer', 'guys', 'much', 'good', 'best', 'awesome', 'got', 'time', 'us', 'today', 'help', 'im', 'not']
 
 Top 20 — NEUTRAL: ['flight', 'get', 'please', 'flights', 'need', 'help', 'not', 'thanks', 'im', 'would', 'dm', 'no', 'us', 'fleek', 'tomorrow', 'know', 'fleets', 'cancelled', 'way', 'time']
@@ -9824,7 +9831,13 @@ Words in every document get idf≈1 (minimum), so low weight.
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
 <pre>TF-IDF Default (min_df=1, max_features=None)    -&gt; vocab = 11,070
-TF-IDF min_df=2, max_features=None              -&gt; vocab = 4,984
+</pre>
+</div>
+</div>
+<div class="jp-OutputArea-child">
+<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
+<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
+<pre>TF-IDF min_df=2, max_features=None              -&gt; vocab = 4,984
 </pre>
 </div>
 </div>
@@ -10128,8 +10141,8 @@ The core idea: <em>'a word is known by the company it keeps'</em> (distributiona
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>CBoW: vocab=3,529, vector shape=(3529, 100), training time=3.13s
-Skip-gram: vocab=3,529, vector shape=(3529, 100), training time=7.70s
+<pre>CBoW: vocab=3,529, vector shape=(3529, 100), training time=4.03s
+Skip-gram: vocab=3,529, vector shape=(3529, 100), training time=10.49s
 </pre>
 </div>
 </div>
@@ -10616,93 +10629,93 @@ by giving more penalty to errors on minority classes.
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedHTMLCommon jp-RenderedHTML jp-OutputArea-output" data-mime-type="text/html" tabindex="0">
 <style type="text/css">
-#T_ddb5f_row5_col3 {
+#T_1b843_row5_col3 {
   background-color: lightgreen;
 }
 </style>
-<table id="T_ddb5f">
+<table id="T_1b843">
 <thead>
 <tr>
 <th class="blank level0"> </th>
-<th class="col_heading level0 col0" id="T_ddb5f_level0_col0">Features</th>
-<th class="col_heading level0 col1" id="T_ddb5f_level0_col1">Classifier</th>
-<th class="col_heading level0 col2" id="T_ddb5f_level0_col2">Accuracy</th>
-<th class="col_heading level0 col3" id="T_ddb5f_level0_col3">Macro-F1</th>
-<th class="col_heading level0 col4" id="T_ddb5f_level0_col4">Prec(neg)</th>
-<th class="col_heading level0 col5" id="T_ddb5f_level0_col5">Recall(pos)</th>
-<th class="col_heading level0 col6" id="T_ddb5f_level0_col6">Train time(s)</th>
+<th class="col_heading level0 col0" id="T_1b843_level0_col0">Features</th>
+<th class="col_heading level0 col1" id="T_1b843_level0_col1">Classifier</th>
+<th class="col_heading level0 col2" id="T_1b843_level0_col2">Accuracy</th>
+<th class="col_heading level0 col3" id="T_1b843_level0_col3">Macro-F1</th>
+<th class="col_heading level0 col4" id="T_1b843_level0_col4">Prec(neg)</th>
+<th class="col_heading level0 col5" id="T_1b843_level0_col5">Recall(pos)</th>
+<th class="col_heading level0 col6" id="T_1b843_level0_col6">Train time(s)</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<th class="row_heading level0 row0" id="T_ddb5f_level0_row0">0</th>
-<td class="data row0 col0" id="T_ddb5f_row0_col0">VADER (API)</td>
-<td class="data row0 col1" id="T_ddb5f_row0_col1">—</td>
-<td class="data row0 col2" id="T_ddb5f_row0_col2">0.548900</td>
-<td class="data row0 col3" id="T_ddb5f_row0_col3">0.514600</td>
-<td class="data row0 col4" id="T_ddb5f_row0_col4">0.900100</td>
-<td class="data row0 col5" id="T_ddb5f_row0_col5">0.882100</td>
-<td class="data row0 col6" id="T_ddb5f_row0_col6">0.000000</td>
+<th class="row_heading level0 row0" id="T_1b843_level0_row0">0</th>
+<td class="data row0 col0" id="T_1b843_row0_col0">VADER (API)</td>
+<td class="data row0 col1" id="T_1b843_row0_col1">—</td>
+<td class="data row0 col2" id="T_1b843_row0_col2">0.548900</td>
+<td class="data row0 col3" id="T_1b843_row0_col3">0.514600</td>
+<td class="data row0 col4" id="T_1b843_row0_col4">0.900100</td>
+<td class="data row0 col5" id="T_1b843_row0_col5">0.882100</td>
+<td class="data row0 col6" id="T_1b843_row0_col6">0.000000</td>
 </tr>
 <tr>
-<th class="row_heading level0 row1" id="T_ddb5f_level0_row1">1</th>
-<td class="data row1 col0" id="T_ddb5f_row1_col0">Heuristic (rules)</td>
-<td class="data row1 col1" id="T_ddb5f_row1_col1">—</td>
-<td class="data row1 col2" id="T_ddb5f_row1_col2">0.485100</td>
-<td class="data row1 col3" id="T_ddb5f_row1_col3">0.509600</td>
-<td class="data row1 col4" id="T_ddb5f_row1_col4">0.914500</td>
-<td class="data row1 col5" id="T_ddb5f_row1_col5">0.569900</td>
-<td class="data row1 col6" id="T_ddb5f_row1_col6">0.000000</td>
+<th class="row_heading level0 row1" id="T_1b843_level0_row1">1</th>
+<td class="data row1 col0" id="T_1b843_row1_col0">Heuristic (rules)</td>
+<td class="data row1 col1" id="T_1b843_row1_col1">—</td>
+<td class="data row1 col2" id="T_1b843_row1_col2">0.485100</td>
+<td class="data row1 col3" id="T_1b843_row1_col3">0.509600</td>
+<td class="data row1 col4" id="T_1b843_row1_col4">0.914500</td>
+<td class="data row1 col5" id="T_1b843_row1_col5">0.569900</td>
+<td class="data row1 col6" id="T_1b843_row1_col6">0.000000</td>
 </tr>
 <tr>
-<th class="row_heading level0 row2" id="T_ddb5f_level0_row2">2</th>
-<td class="data row2 col0" id="T_ddb5f_row2_col0">BoW</td>
-<td class="data row2 col1" id="T_ddb5f_row2_col1">MultinomialNB</td>
-<td class="data row2 col2" id="T_ddb5f_row2_col2">0.776900</td>
-<td class="data row2 col3" id="T_ddb5f_row2_col3">0.699500</td>
-<td class="data row2 col4" id="T_ddb5f_row2_col4">0.814300</td>
-<td class="data row2 col5" id="T_ddb5f_row2_col5">0.668100</td>
-<td class="data row2 col6" id="T_ddb5f_row2_col6">0.040000</td>
+<th class="row_heading level0 row2" id="T_1b843_level0_row2">2</th>
+<td class="data row2 col0" id="T_1b843_row2_col0">BoW</td>
+<td class="data row2 col1" id="T_1b843_row2_col1">MultinomialNB</td>
+<td class="data row2 col2" id="T_1b843_row2_col2">0.776900</td>
+<td class="data row2 col3" id="T_1b843_row2_col3">0.699500</td>
+<td class="data row2 col4" id="T_1b843_row2_col4">0.814300</td>
+<td class="data row2 col5" id="T_1b843_row2_col5">0.668100</td>
+<td class="data row2 col6" id="T_1b843_row2_col6">0.040000</td>
 </tr>
 <tr>
-<th class="row_heading level0 row3" id="T_ddb5f_level0_row3">3</th>
-<td class="data row3 col0" id="T_ddb5f_row3_col0">BoW</td>
-<td class="data row3 col1" id="T_ddb5f_row3_col1">LogisticRegression</td>
-<td class="data row3 col2" id="T_ddb5f_row3_col2">0.759500</td>
-<td class="data row3 col3" id="T_ddb5f_row3_col3">0.718200</td>
-<td class="data row3 col4" id="T_ddb5f_row3_col4">0.898800</td>
-<td class="data row3 col5" id="T_ddb5f_row3_col5">0.772900</td>
-<td class="data row3 col6" id="T_ddb5f_row3_col6">0.750000</td>
+<th class="row_heading level0 row3" id="T_1b843_level0_row3">3</th>
+<td class="data row3 col0" id="T_1b843_row3_col0">BoW</td>
+<td class="data row3 col1" id="T_1b843_row3_col1">LogisticRegression</td>
+<td class="data row3 col2" id="T_1b843_row3_col2">0.759500</td>
+<td class="data row3 col3" id="T_1b843_row3_col3">0.718200</td>
+<td class="data row3 col4" id="T_1b843_row3_col4">0.898800</td>
+<td class="data row3 col5" id="T_1b843_row3_col5">0.772900</td>
+<td class="data row3 col6" id="T_1b843_row3_col6">0.820000</td>
 </tr>
 <tr>
-<th class="row_heading level0 row4" id="T_ddb5f_level0_row4">4</th>
-<td class="data row4 col0" id="T_ddb5f_row4_col0">TF-IDF (1,1)</td>
-<td class="data row4 col1" id="T_ddb5f_row4_col1">LogisticRegression</td>
-<td class="data row4 col2" id="T_ddb5f_row4_col2">0.771300</td>
-<td class="data row4 col3" id="T_ddb5f_row4_col3">0.729100</td>
-<td class="data row4 col4" id="T_ddb5f_row4_col4">0.895300</td>
-<td class="data row4 col5" id="T_ddb5f_row4_col5">0.781700</td>
-<td class="data row4 col6" id="T_ddb5f_row4_col6">0.520000</td>
+<th class="row_heading level0 row4" id="T_1b843_level0_row4">4</th>
+<td class="data row4 col0" id="T_1b843_row4_col0">TF-IDF (1,1)</td>
+<td class="data row4 col1" id="T_1b843_row4_col1">LogisticRegression</td>
+<td class="data row4 col2" id="T_1b843_row4_col2">0.771300</td>
+<td class="data row4 col3" id="T_1b843_row4_col3">0.729100</td>
+<td class="data row4 col4" id="T_1b843_row4_col4">0.895300</td>
+<td class="data row4 col5" id="T_1b843_row4_col5">0.781700</td>
+<td class="data row4 col6" id="T_1b843_row4_col6">0.610000</td>
 </tr>
 <tr>
-<th class="row_heading level0 row5" id="T_ddb5f_level0_row5">5</th>
-<td class="data row5 col0" id="T_ddb5f_row5_col0">TF-IDF (1,2)</td>
-<td class="data row5 col1" id="T_ddb5f_row5_col1">LogisticRegression</td>
-<td class="data row5 col2" id="T_ddb5f_row5_col2">0.783800</td>
-<td class="data row5 col3" id="T_ddb5f_row5_col3">0.742800</td>
-<td class="data row5 col4" id="T_ddb5f_row5_col4">0.898000</td>
-<td class="data row5 col5" id="T_ddb5f_row5_col5">0.772900</td>
-<td class="data row5 col6" id="T_ddb5f_row5_col6">0.510000</td>
+<th class="row_heading level0 row5" id="T_1b843_level0_row5">5</th>
+<td class="data row5 col0" id="T_1b843_row5_col0">TF-IDF (1,2)</td>
+<td class="data row5 col1" id="T_1b843_row5_col1">LogisticRegression</td>
+<td class="data row5 col2" id="T_1b843_row5_col2">0.783800</td>
+<td class="data row5 col3" id="T_1b843_row5_col3">0.742800</td>
+<td class="data row5 col4" id="T_1b843_row5_col4">0.898000</td>
+<td class="data row5 col5" id="T_1b843_row5_col5">0.772900</td>
+<td class="data row5 col6" id="T_1b843_row5_col6">0.620000</td>
 </tr>
 <tr>
-<th class="row_heading level0 row6" id="T_ddb5f_level0_row6">6</th>
-<td class="data row6 col0" id="T_ddb5f_row6_col0">Word2Vec avg</td>
-<td class="data row6 col1" id="T_ddb5f_row6_col1">LogisticRegression</td>
-<td class="data row6 col2" id="T_ddb5f_row6_col2">0.719700</td>
-<td class="data row6 col3" id="T_ddb5f_row6_col3">0.666200</td>
-<td class="data row6 col4" id="T_ddb5f_row6_col4">0.879200</td>
-<td class="data row6 col5" id="T_ddb5f_row6_col5">0.705200</td>
-<td class="data row6 col6" id="T_ddb5f_row6_col6">0.470000</td>
+<th class="row_heading level0 row6" id="T_1b843_level0_row6">6</th>
+<td class="data row6 col0" id="T_1b843_row6_col0">Word2Vec avg</td>
+<td class="data row6 col1" id="T_1b843_row6_col1">LogisticRegression</td>
+<td class="data row6 col2" id="T_1b843_row6_col2">0.719700</td>
+<td class="data row6 col3" id="T_1b843_row6_col3">0.666200</td>
+<td class="data row6 col4" id="T_1b843_row6_col4">0.879200</td>
+<td class="data row6 col5" id="T_1b843_row6_col5">0.705200</td>
+<td class="data row6 col6" id="T_1b843_row6_col6">0.390000</td>
 </tr>
 </tbody>
 </table>
@@ -10917,15 +10930,15 @@ Two improvement ideas (staying in NLP Fundamentals scope):
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
 <pre>Model saved to sentiment_model.joblib
 scikit-learn version: 1.4.2  ← pin this in requirements.txt
-  "The crew was amazing and the flight was smooth!" → positive
-  "Worst delay ever. Never flying with you again." → negative
 </pre>
 </div>
 </div>
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>  "Flight was okay, nothing special." → negative
+<pre>  "The crew was amazing and the flight was smooth!" → positive
+  "Worst delay ever. Never flying with you again." → negative
+  "Flight was okay, nothing special." → negative
 </pre>
 </div>
 </div>
